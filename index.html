@@ -896,7 +896,7 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
             <p style="margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#33445A;text-wrap:pretty;">Mit Android kommst du auf die Warteliste. Mit iPhone bekommst du Informationen zur Beta per Mail.</p>
             <form id="hk-beta-form" style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
               <label for="hk-email" style="font-size:13.5px;font-weight:600;color:#33445A;">E-Mail-Adresse</label>
-              <input id="hk-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="deine@email.de" style="width:100%;background:#FFFFFF;border:1px solid #C9D6E3;border-radius:99px;color:#0E1B2C;font-size:16px;padding:14px 22px;box-sizing:border-box;">
+              <input id="hk-email" name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="E-Mail-Adresse, z. B. name@beispiel.de" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="deine@email.de" style="width:100%;background:#FFFFFF;border:1px solid #C9D6E3;border-radius:99px;color:#0E1B2C;font-size:16px;padding:14px 22px;box-sizing:border-box;">
               <label for="hk-geraet" style="margin-top:4px;font-size:13.5px;font-weight:600;color:#33445A;">Gerät</label>
               <select id="hk-geraet" name="geraet" required style="width:100%;background-color:#FFFFFF;border:1px solid #C9D6E3;border-radius:99px;color:#0E1B2C;font-size:16px;padding:14px 44px 14px 22px;box-sizing:border-box;cursor:pointer;-webkit-appearance:none;appearance:none;">
                 <option value="">Gerät wählen</option>
@@ -1100,8 +1100,16 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
   lbBox.addEventListener('click', closeLb);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
-  /* --- KAPITEL 8 · Beta-Formular (Formspree, unverändert f/xwvdzagy) --- */
-  var FORMSPREE = 'https://formspree.io/f/xwvdzagy';
+  /* --- KAPITEL 8 · Beta-Formular ---
+     Empfänger ist ein Google-Apps-Script an einer Tabelle (statt Formspree:
+     dort nur 50 Einsendungen/Monat, kein Archiv). Gesendet wird URL-kodiert ohne eigene Header (einfache Anfrage, kein
+     CORS-Preflight); das Skript antwortet immer 200 mit {ok: true|false}. */
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyTnumz28Xdf0E9C6XkWy9V6hRviLUp1PXkj4pytF0XLJb3QFgvX24tXJiFsqZ-nXgCQQ/exec';
+  function senden(fd) {
+    return fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(fd) })
+      .then(function (r) { return r.ok ? r.json() : { ok: false }; })
+      .then(function (j) { return !!(j && j.ok); });
+  }
   var betaForm = $('#hk-beta-form'), betaBtn = $('#hk-beta-submit');
   var optForm = $('#hk-opt-form'), optBtn = $('#hk-opt-submit');
   var sending = false, optSending = false, email = '', geraet = '';
@@ -1121,16 +1129,14 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
     var fd = new FormData(betaForm);
     email = String(fd.get('email') || '');
     geraet = String(fd.get('geraet') || '');
-    /* Betreff traegt das Geraet, damit die Anmeldungen im Formspree-Dashboard
-       direkt nach Plattform filterbar sind. */
-    fd.append('_subject', 'HangKontext Beta – Anmeldung (' + (geraet || 'ohne Angabe') + ')');
+    fd.append('art', 'anmeldung');
     betaBtn.textContent = 'Wird gesendet …';
     $('#hk-form-err').hidden = true;
     var reset = function () { sending = false; betaBtn.textContent = 'Eintragen'; };
-    fetch(FORMSPREE, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-      .then(function (r) {
+    senden(fd)
+      .then(function (ok) {
         reset();
-        if (r.ok) {
+        if (ok) {
           /* Android ehrlich benennen statt still auf eine iOS-Beta zu
              verweisen — dieselbe Linie wie ADR-0004: nie stumm entwarnen. */
           if (geraet === 'Android') {
@@ -1156,7 +1162,7 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
     var fd = new FormData(optForm);
     fd.append('email', email);
     fd.append('geraet', geraet);
-    fd.append('_subject', 'HangKontext Beta – ergänzende Angaben (' + (geraet || 'ohne Angabe') + ')');
+    fd.append('art', 'ergaenzung');
     /* Erfolg nur bei echter Annahme melden. Vorher zeigte .then(done, done)
        auch bei Netz- oder Serverfehler „gespeichert" (Critique 19.11.2026). */
     var fail = function () {
@@ -1164,9 +1170,9 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
       optBtn.textContent = 'Angaben senden';
       $('#hk-opt-err').hidden = false;
     };
-    fetch(FORMSPREE, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) { fail(); return; }
+    senden(fd)
+      .then(function (ok) {
+        if (!ok) { fail(); return; }
         optSending = false;
         optForm.hidden = true;
         $('#hk-opt-err').hidden = true;
