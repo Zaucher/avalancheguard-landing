@@ -566,8 +566,9 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
     </div>
     <!-- Kernaussage und die Faelle ohne Hinweis stehen seit Critique-Lauf 5
          (19.11.2026) unter dem Panel: erst die Zustaende zeigen, dann
-         „und wenn nichts kommt?“ beantworten. Gestrichelt = Formsprache
-         von „Pruefung eingeschraenkt“. -->
+         „und wenn nichts kommt?“ beantworten. Die gestrichelten Chips sind
+         Formsprache der Website fuer „nicht geprueft“; die App zeigt
+         „Pruefung eingeschraenkt“ seit ADR-0029 mit Schraffur-Band. -->
     <div style="margin-top:22px;display:flex;flex-direction:column;gap:10px;max-width:760px;">
       <p style="margin:0;font-size:16.5px;font-weight:700;line-height:1.5;color:#0E1B2C;text-wrap:pretty;">Ein ausbleibender Hinweis ist nie eine Aussage über das Gelände.</p>
       <div style="font-size:14.5px;line-height:1.5;color:#4A5A6B;">Einen Hinweis auf eine Übereinstimmung gibt es nicht:</div>
@@ -653,14 +654,15 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,36,52,0.12) 0%,rgba(15,36,52,0.02) 55%,rgba(18,42,60,0.3) 100%);pointer-events:none;" aria-hidden="true"></div>
   </div>
   <div data-lb="lock" role="button" tabindex="0" aria-label="Sperrbildschirm-Mockup vergrößern" style="margin-top:12px;background:#05090F;border-radius:20px;padding:7px;box-shadow:0 20px 46px -22px rgba(4,14,24,0.55);cursor:zoom-in;">
-    <!-- Ausschnitt (am Simulator gemessen, neu am 19.11.2026 für Build 7):
-         das Fenster zeigt genau die Live Activity samt schmalem Rand —
-         Originalbild-Zeilen 1528–1806 von 2622. Daraus aspect-ratio 1206/278
-         und object-position 1528/2344.
+    <!-- Ausschnitt (am Simulator gemessen, neu am 09.12.2026 für Build 10,
+         Design ADR-0029): das Fenster zeigt genau die Live Activity samt
+         schmalem Rand — Originalbild-Zeilen 1556–1828 von 2622 (Karte
+         1580–1802). Daraus aspect-ratio 1206/272 und object-position
+         1556/2350.
          Der v5.8.1-Entwurf hatte 2.7/1 · 70 %, dabei ragte die halbe zweite
          Mitteilung ins Bild und sah nach abgeschnittenem Bild aus. -->
-    <div style="border-radius:14px;overflow:hidden;aspect-ratio:4.34/1;">
-      <img src="img/sperrbildschirm.webp" alt="Live Activity auf dem Sperrbildschirm: Übereinstimmung, Triebschnee, 30° SW, 1.681 m, Gefahrenstufe 2 — tippen für den vollständigen Sperrbildschirm" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover;object-position:center 65.2%;">
+    <div style="border-radius:14px;overflow:hidden;aspect-ratio:4.43/1;">
+      <img src="img/sperrbildschirm.webp" alt="Live Activity auf dem Sperrbildschirm: Übereinstimmung, Triebschnee, 30° SW, 1.681 m, Gefahrenstufe 2 — tippen für den vollständigen Sperrbildschirm" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover;object-position:center 66.2%;">
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px 4px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#9FB8CC;">
       <span>Live Activity · Dynamic Island</span>
@@ -718,7 +720,7 @@ footer [data-hk-attr-val]{display:block;padding-left:12px;border-left:1px solid 
       <p style="margin:0;font-size:15.5px;line-height:1.65;color:#4A5A6B;text-wrap:pretty;">Die Erfassung ist nicht vollständig: Keine Markierung bedeutet nicht, dass dort keine Lawinen auftreten. Außerhalb des Bundeslands Tirol und der bayerischen Alpen gibt es keine Datengrundlage. Zeitraum, Auswahl und Quelle stehen in der App an der Ebene.</p>
       <div style="font-size:13.5px;line-height:1.55;color:#4A5A6B;padding-top:12px;border-top:1px solid #D6E1EC;">Ereignisdaten: Lawinenwarndienst des Landes Tirol (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" style="color:inherit;">CC BY</a>), Lawinenwarndienst Bayern.</div>
     </div>
-    <!-- karte-ereignisse.webp: Simulator-Aufnahme 19.11.2026 (Build 7) mit
+    <!-- karte-ereignisse.webp: Simulator-Aufnahme 09.12.2026 (Build 10) mit
          MOCK_BULLETIN (synthetische Gefahrenstellen nur im Tannheimer Tal),
          Standort 46.9885,11.1190 (Stubaier Gletscher, AT-07-22): Der Chip
          „Keine Übereinstimmung" bezieht sich auf diesen Beispiel-Lagebericht,
