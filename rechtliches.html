@@ -233,7 +233,7 @@
   eingebaut, es werden keine Nutzerkonten geführt, und die App fordert keine
   Werbe-Kennung an.</p>
   <p><strong style="color:var(--text)">Was auf dem Gerät bleibt:</strong> die
-  Standortverläufe der Hintergrundüberwachung, das Entscheidungs-Log (welche
+  Standortverläufe der Hintergrundprüfung, das Entscheidungs-Log (welche
   Prüfung wann zu welchem Ergebnis kam) und deine Einstellungen. Diese Daten
   liegen im geschützten App-Speicher und werden mit dem Löschen der App vom
   Gerät entfernt; ob ein Backup deines Geräts Teile davon enthält, hängt von
@@ -260,7 +260,11 @@
     (Lawinenwarnzentrale Bayern) — der Lagebericht für Bayern;</li>
     <li><strong style="color:var(--text)">GitHub</strong> (GitHub Inc., USA) —
     Geländekacheln, die nicht mit der App ausgeliefert wurden; die Kachel-ID
-    benennt einen Bereich von mehreren Kilometern;</li>
+    benennt einen Bereich von mehreren Kilometern. Außerdem fragt die App beim
+    Start und wenn du sie wieder öffnest, höchstens alle sechs Stunden, die
+    kleine Datei <code>hangkontext.de/version.json</code> ab (ebenfalls über
+    GitHub Pages), um dir eine neuere Version anzeigen zu können; diese
+    Anfrage enthält keine Ortsangabe;</li>
     <li><strong style="color:var(--text)">OpenTopoMap</strong> — die Kartenkacheln
     der Kartenansicht, nur wenn du die Karte öffnest oder eine Offline-Karte
     speicherst.</li>
@@ -276,14 +280,19 @@
   <h2>Was hier noch geprüft wird</h2>
   <p>Diese Erklärung ist von einer Privatperson verfasst und
   <strong style="color:var(--text)">noch nicht anwaltlich geprüft</strong>. An
-  drei Stellen werden Daten in die USA übermittelt: Bei Apple/TestFlight und
+  vier Stellen werden Daten in die USA übermittelt: GitHub (Website,
+  Geländekacheln und die Versionsabfrage der App) ist unter dem EU-US Data
+  Privacy Framework zertifiziert. Bei Apple/TestFlight und
   bei Formspree (frühere Anmeldungen) benennen die Anbieter kein konkretes
   Übermittlungsinstrument nach Art. 44&nbsp;ff. DSGVO. Bei unserem Google-Konto
   (Anmeldeformular und Gmail-Postfach) ist die Google LLC unter dem EU-US Data
   Privacy Framework zertifiziert, für das private Konto gibt es aber keinen
   Auftragsverarbeitungsvertrag. Wir benennen die
   Übermittlung deshalb offen und behaupten keine Rechtsgrundlage, die wir nicht
-  nachweisen können. Diese Punkte sind für die anstehende fachanwaltliche
+  nachweisen können. Offen ist auch, ob für die Versionsabfrage der App
+  statt Art. 6 Abs. 1 lit. b DSGVO eher lit. f (berechtigtes Interesse,
+  aktuelle Version mit den neuesten Korrekturen) die passende Grundlage
+  ist. Diese Punkte sind für die anstehende fachanwaltliche
   Prüfung notiert; das Ergebnis wird hier nachgetragen. Wenn dich das betrifft
   und du eine transferfreie Alternative brauchst, schreib uns — für die
   Beta-Anmeldung genügt eine E-Mail.</p>
@@ -300,7 +309,7 @@
   data.tirol.gv.at). Für deren Inhalte und Datenverarbeitung sind die
   jeweiligen Betreiber verantwortlich.</p>
 
-  <p class="fine">Stand: 23. November 2026</p>
+  <p class="fine">Stand: 9. Dezember 2026</p>
 </div>
 <script data-goatcounter="https://hangkontext.goatcounter.com/count"
         async src="/count.js"></script>
